@@ -1,16 +1,56 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="he" dir="rtl">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Connection Test</title>
+  <title>מחשבון הכנסות ומיסים - שלב שכיר</title>
+  <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-  <h1>Connection Test Works</h1>
-  <p>Local to GitHub check.</p>
+  <main class="container">
+    <h1>מחשבון מס הכנסה לשכיר (חודשי)</h1>
+
+    <form id="tax-form" class="card">
+      <label>
+        שכר ברוטו חודשי (₪)
+        <input type="number" id="grossSalary" value="15000" min="0" step="100" required />
+      </label>
+
+      <label>
+        נקודות זיכוי
+        <input type="number" id="creditPoints" value="2.25" min="0" step="0.25" required />
+      </label>
+
+      <label>
+        הפרשת עובד לפנסיה / גמל (%)
+        <input type="number" id="pensionPercent" value="6" min="0" max="100" step="0.5" />
+      </label>
+
+      <label>
+        ניכויים / הטבות נוספות (₪ לחודש)
+        <input type="number" id="extraAdjustments" value="0" step="50" />
+      </label>
+
+      <button type="submit">חשב מס הכנסה</button>
+    </form>
+
+    <section id="results" class="card">
+      <h2>תוצאות חישוב</h2>
+      <p>הכנסה חייבת במס: <strong id="taxableIncome">-</strong></p>
+      <p>מס הכנסה משוער: <strong id="incomeTax">-</strong></p>
+      <p>הפרשה לפנסיה (עובד): <strong id="pensionAmount">-</strong></p>
+      <p>נטו משוער (לפני ביטוח לאומי ובריאות): <strong id="netIncome">-</strong></p>
+      <p>שיעור מס אפקטיבי: <strong id="effectiveRate">-</strong></p>
+    </section>
+  </main>
+
+  <script src="taxEngine.js"></script>
+  <script src="app.js"></script>
 </body>
 </html>
+
 ```bash
+unrelated text:
 git add .
 git commit -m "Add initial content"
 git push
