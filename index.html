@@ -33,7 +33,7 @@
 
         <label class="field">
           <span class="field-label">גיל (בשנים)</span>
-          <input type="number" id="age" value="30" min="14" max="120" step="1" />
+          <input type="number" id="age" value="30" min="14" max="120" step="any" />
         </label>
 
         <label class="field">
@@ -46,17 +46,17 @@
 
         <label class="field">
           <span class="field-label">ילדים בגילאי 0–5</span>
-          <input type="number" id="children0to5" value="0" min="0" step="1" />
+          <input type="number" id="children0to5" value="0" min="0" step="any" />
         </label>
 
         <label class="field">
           <span class="field-label">ילדים בגילאי 6–17</span>
-          <input type="number" id="children6to17" value="0" min="0" step="1" />
+          <input type="number" id="children6to17" value="0" min="0" step="any" />
         </label>
 
         <label class="field">
           <span class="field-label">ילדים בגיל 18</span>
-          <input type="number" id="children18" value="0" min="0" step="1" />
+          <input type="number" id="children18" value="0" min="0" step="any" />
         </label>
 
         <label class="field">
@@ -97,17 +97,17 @@
 
           <label class="field">
             <span class="field-label">שכר ברוטו חודשי כשכיר (₪)</span>
-            <input type="number" id="grossSalary" value="15000" min="0" step="100" />
+            <input type="number" id="grossSalary" value="15000" min="0" step="any" />
           </label>
 
           <label class="field">
             <span class="field-label">הפרשת עובד לפנסיה (%)</span>
-            <input type="number" id="pensionPercent" value="6" min="0" max="100" step="0.5" />
+            <input type="number" id="pensionPercent" value="6" min="0" max="100" step="any" />
           </label>
 
           <label class="field">
             <span class="field-label">הפרשת עובד לקרן השתלמות (%)</span>
-            <input type="number" id="employeeHishtalmutPercent" value="0" min="0" max="100" step="0.5" />
+            <input type="number" id="employeeHishtalmutPercent" value="0" min="0" max="100" step="any" />
           </label>
         </div>
 
@@ -116,104 +116,15 @@
 
           <label class="field">
             <span class="field-label">הכנסות עסקיות חודשיות כעצמאי (₪)</span>
-            <input type="number" id="selfIncome" value="12000" min="0" step="100" />
+            <input type="number" id="selfIncome" value="12000" min="0" step="any" />
           </label>
 
           <label class="field">
             <span class="field-label">הוצאות מוכרות חודשיות (₪)</span>
-            <input type="number" id="selfExpenses" value="2000" min="0" step="100" />
+            <input type="number" id="selfExpenses" value="2000" min="0" step="any" />
           </label>
 
           <label class="field">
             <span class="field-label">מעמד מע"מ</span>
             <select id="vatStatus">
-              <option value="exempt" selected>עוסק פטור</option>
-              <option value="licensed">עוסק מורשה</option>
-              <option value="company">חברה בע"מ</option>
-              <option value="other">מלכ"ר / מוסד ציבורי / אחר</option>
-            </select>
-          </label>
-
-          <label class="field">
-            <span class="field-label">שיעור מע"מ (%)</span>
-            <input type="number" id="vatRate" value="18" min="0" max="100" step="0.5" />
-          </label>
-
-          <label class="field">
-            <span class="field-label">הפרשה לפנסיה כעצמאי (₪)</span>
-            <input type="number" id="selfPension" value="0" min="0" step="50" />
-          </label>
-
-          <label class="field">
-            <span class="field-label">הפרשה לקרן השתלמות כעצמאי (₪)</span>
-            <input type="number" id="selfHishtalmut" value="0" min="0" step="50" />
-          </label>
-        </div>
-
-        <label class="field">
-          <span class="field-label">נקודות זיכוי</span>
-          <input type="number" id="creditPoints" value="2.25" min="0" step="0.25" required />
-        </label>
-
-        <label class="field">
-          <span class="field-label">ניכויים / הטבות נוספות (₪)</span>
-          <input type="number" id="extraAdjustments" value="0" step="50" />
-        </label>
-
-        <button type="submit" id="calcTaxBtn" class="action-btn">חשב מס</button>
-      </section>
-    </form>
-
-    <section id="results" class="card results-card">
-      <div class="results-header">
-        <h2 class="section-title">תוצאות חישוב</h2>
-        <span class="mode-badge" id="activeModeLabel">שכיר</span>
-      </div>
-
-      <div class="result-rows">
-        <div class="result-row">
-          <span>נקודות זיכוי בשימוש</span>
-          <strong id="calculatedCreditPoints">-</strong>
-        </div>
-        <div id="selfProfitRow" class="result-row hidden">
-          <span>רווח עסקי חייב (לפני התאמות)</span>
-          <strong id="selfProfit">-</strong>
-        </div>
-        <div class="result-row">
-          <span>הכנסה חייבת במס</span>
-          <strong id="taxableIncome">-</strong>
-        </div>
-        <div class="result-row">
-          <span>מס הכנסה משוער</span>
-          <strong id="incomeTax">-</strong>
-        </div>
-        <div class="result-row">
-          <span>ביטוח לאומי ומס בריאות</span>
-          <strong id="socialSecurityAndHealth">-</strong>
-        </div>
-        <div class="result-row">
-          <span>הפרשות לפנסיה וקרן השתלמות</span>
-          <strong id="pensionAmount">-</strong>
-        </div>
-        <div id="vatSummaryRow" class="result-row hidden">
-          <span>מע"מ נטו משוער לתשלום/החזר</span>
-          <strong id="netVat">-</strong>
-        </div>
-        <div class="result-row highlight-row">
-          <span>נטו משוער סופי</span>
-          <strong id="netIncome">-</strong>
-        </div>
-        <div class="result-row">
-          <span>שיעור מס אפקטיבי (מס הכנסה + ב"ל ובריאות)</span>
-          <strong id="effectiveRate">-</strong>
-        </div>
-      </div>
-
-      <p class="disclaimer">הערה: הנתונים הם סימולציה והערכה תכנונית בלבד ואינם מהווים ייעוץ מקצועי או תחליף לתלוש/שומה רשמית.</p>
-    </section>
-  </main>
-
-  <script src="taxEngine.js"></script>
-  <script src="app.js"></script>
-</body>
-</html>
+              <option value="exempt" selected>עוסק פטור</option
