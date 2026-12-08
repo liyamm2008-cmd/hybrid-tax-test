@@ -15,6 +15,7 @@ const knowsPointsYesBtn = document.getElementById("knowsPointsYes");
 const knowsPointsNoBtn = document.getElementById("knowsPointsNo");
 const personalSection = document.getElementById("personal-section");
 const calcPointsBtn = document.getElementById("calcPointsBtn");
+const pointsUpdatedNotice = document.getElementById("pointsUpdatedNotice");
 const calcTaxBtn = document.getElementById("calcTaxBtn");
 
 const ageInput = document.getElementById("age");
@@ -51,6 +52,10 @@ function triggerPressEffect(button) {
   }, 160);
 }
 
+function hidePointsNotice() {
+  pointsUpdatedNotice.classList.add("hidden");
+}
+
 function setMode(mode) {
   currentMode = mode;
 
@@ -75,6 +80,9 @@ function setPersonalSectionOpen(isOpen) {
   personalSection.classList.toggle("hidden", !isOpen);
   knowsPointsYesBtn.classList.toggle("active", !isOpen);
   knowsPointsNoBtn.classList.toggle("active", isOpen);
+  if (!isOpen) {
+    hidePointsNotice();
+  }
 }
 
 function syncCreditPointsFromPersonal() {
@@ -87,6 +95,7 @@ function syncCreditPointsFromPersonal() {
     degreeStatus: degreeStatusSelect.value
   });
   creditPointsInput.value = derivedPoints;
+  pointsUpdatedNotice.classList.remove("hidden");
 }
 
 function runCalculation() {
@@ -142,6 +151,20 @@ function runCalculation() {
   document.getElementById("netIncome").textContent = formatILS(result.netIncome);
   document.getElementById("effectiveRate").textContent = `${result.effectiveRate.toFixed(1)}%`;
 }
+
+[
+  ageInput,
+  genderSelect,
+  children0to5Input,
+  children6to17Input,
+  children18Input,
+  serviceStatusSelect,
+  degreeStatusSelect,
+  eligibleTownSelect
+].forEach((el) => {
+  el.addEventListener("input", hidePointsNotice);
+  el.addEventListener("change", hidePointsNotice);
+});
 
 form.addEventListener("keydown", (event) => {
   if (event.key === "Enter" && event.target.tagName !== "BUTTON") {

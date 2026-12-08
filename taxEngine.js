@@ -23,6 +23,18 @@ const TAX_CONFIG = {
   pensionerAge: 67
 };
 
+function safeNonNegative(value, fallback = 0) {
+  const num = Number(value);
+  if (!Number.isFinite(num) || num < 0) return fallback;
+  return num;
+}
+
+function safeClampedPercent(value, fallback = 0) {
+  const num = Number(value);
+  if (!Number.isFinite(num)) return fallback;
+  return Math.min(100, Math.max(0, num));
+}
+
 function calculateCreditPointsFromPersonal({
   gender,
   children0to5,
@@ -33,9 +45,9 @@ function calculateCreditPointsFromPersonal({
 }) {
   let points = gender === "female" ? 2.75 : 2.25;
 
-  const c0to5 = Math.max(0, Math.floor(Number(children0to5) || 0));
-  const c6to17 = Math.max(0, Math.floor(Number(children6to17) || 0));
-  const c18 = Math.max(0, Math.floor(Number(children18) || 0));
+  const c0to5 = Math.floor(safeNonNegative(children0to5, 0));
+  const c6to17 = Math.floor(safeNonNegative(children6to17, 0));
+  const c18 = Math.floor(safeNonNegative(children18, 0));
 
   points += c0to5 * 2.0;
   points += c6to17 * 1.0;
@@ -74,9 +86,9 @@ function calculateBracketTax(taxableIncome) {
 }
 
 function calculateTieredBllInRange(startBase, addedAmount, age, fullCombinedRate) {
-  const baseStart = Math.max(0, Number(startBase) || 0);
-  const addition = Math.max(0, Number(addedAmount) || 0);
-  const workerAge = Number(age) || 30;
+  const baseStart = safeNonNegative(startBase, 0);
+  const addition = safeNonNegative(addedAmount, 0);
+  const workerAge = safeNonNegative(age, 30);
 
   if (addition <= 0) return 0;
 
@@ -129,25 +141,26 @@ function calculateIncomeByMode({
   const includeEmployee = mode === "employee" || mode === "hybrid";
   const includeSelf = mode === "self" || mode === "hybrid";
 
-  const gross = includeEmployee ? Math.max(0, Number(grossSalary) || 0) : 0;
-  const pensionPct = includeEmployee ? Math.max(0, Number(pensionPercent) || 0) : 0;
+  const gross = includeEmployee ? safeNonNegative(grossSalary, 0) : 0;
+  const pensionPct = includeEmployee ? safeClampedPercent(pensionPercent, 0) : 0;
   const hishtalmutPct = includeEmployee
-    ? Math.max(0, Number(employeeHishtalmutPercent) || 0)
+    ? safeClampedPercent(employeeHishtalmutPercent, 0)
     : 0;
 
   const employeePension = gross * (pensionPct / 100);
   const employeeHishtalmut = gross * (hishtalmutPct / 100);
 
-  const bizIncome = includeSelf ? Math.max(0, Number(selfIncome) || 0) : 0;
-  const bizExpenses = includeSelf ? Math.max(0, Number(selfExpenses) || 0) : 0;
+  const bizIncome = includeSelf ? safeNonNegative(selfIncome, 0) : 0;
+  const bizExpenses = includeSelf ? safeNonNegative(selfExpenses, 0) : 0;
   const selfProfit = Math.max(0, bizIncome - bizExpenses);
-  const selfPensionAmt = includeSelf ? Math.max(0, Number(selfPension) || 0) : 0;
+  const selfPensionAmt = includeSelf ? safeNonNegative(selfPension, 0) : 0;
   const selfHishtalmutAmt = includeSelf
-    ? Math.max(0, Number(selfHishtalmut) || 0)
+    ? safeNonNegative(selfHishtalmut, 0)
     : 0;
 
-  const points = Math.max(0, Number(creditPoints) || 0);
-  const adjustments = Number(extraAdjustments) || 0;
+  const points = safeNonNegative(creditPoints, 0);
+  const rawAdjustments = Number(extraAdjustments);
+  const adjustments = Number.isFinite(rawAdjustments) ? rawAdjustments : 0;
 
   const employeeBll = includeEmployee
     ? calculateTieredBllInRange(0, gross, age, TAX_CONFIG.bllFullEmployeeCombinedRate)
@@ -209,7 +222,7 @@ function calculateIncomeByMode({
   const pensionAmount =
     employeePension + employeeHishtalmut + selfPensionAmt + selfHishtalmutAmt;
 
-  const vatPct = Math.max(0, Number(vatRate) || 0) / 100;
+  const vatPct = safeClampedPercent(vatRate, 0) / 100;
   const collectsAndDeductsVat =
     includeSelf && (vatStatus === "licensed" || vatStatus === "company");
   const netVat = collectsAndDeductsVat ? (bizIncome - bizExpenses) * vatPct : 0;

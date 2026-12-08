@@ -8,7 +8,10 @@
 </head>
 <body>
   <main class="container">
-    <h1>מחשבון הכנסות ומיסים</h1>
+    <header class="page-header">
+      <h1>מחשבון הכנסות ומיסים</h1>
+      <p class="page-subtitle">סימולציית מס הכנסה, ביטוח לאומי ובריאות ונטו לשכיר, עצמאי והיברידי</p>
+    </header>
 
     <div class="mode-bar" role="group" aria-label="בחירת מסלול">
       <button type="button" id="modeEmployeeBtn" class="mode-btn is-selected">שכיר</button>
@@ -82,7 +85,8 @@
           </select>
         </label>
 
-        <button type="button" id="calcPointsBtn" class="action-btn">חשב נקודות זיכוי</button>
+        <button type="button" id="calcPointsBtn" class="action-btn secondary-action-btn">חשב נקודות זיכוי</button>
+        <p id="pointsUpdatedNotice" class="points-notice hidden">נקודות זיכוי עודכנו בנתונים סופיים</p>
       </section>
 
       <section class="card">
@@ -160,18 +164,51 @@
       </section>
     </form>
 
-    <section id="results" class="card">
-      <h2 class="section-title">תוצאות חישוב</h2>
-      <p>מסלול פעיל: <strong id="activeModeLabel">שכיר</strong></p>
-      <p>נקודות זיכוי בשימוש: <strong id="calculatedCreditPoints">-</strong></p>
-      <p id="selfProfitRow" class="hidden">רווח עסקי חייב (לפני התאמות): <strong id="selfProfit">-</strong></p>
-      <p>הכנסה חייבת במס: <strong id="taxableIncome">-</strong></p>
-      <p>מס הכנסה משוער: <strong id="incomeTax">-</strong></p>
-      <p>ביטוח לאומי ומס בריאות: <strong id="socialSecurityAndHealth">-</strong></p>
-      <p>הפרשות לפנסיה וקרן השתלמות: <strong id="pensionAmount">-</strong></p>
-      <p id="vatSummaryRow" class="hidden">מע"מ נטו משוער לתשלום/החזר: <strong id="netVat">-</strong></p>
-      <p>נטו משוער סופי: <strong id="netIncome">-</strong></p>
-      <p>שיעור מס אפקטיבי (מס הכנסה + ב"ל ובריאות): <strong id="effectiveRate">-</strong></p>
+    <section id="results" class="card results-card">
+      <div class="results-header">
+        <h2 class="section-title">תוצאות חישוב</h2>
+        <span class="mode-badge" id="activeModeLabel">שכיר</span>
+      </div>
+
+      <div class="result-rows">
+        <div class="result-row">
+          <span>נקודות זיכוי בשימוש</span>
+          <strong id="calculatedCreditPoints">-</strong>
+        </div>
+        <div id="selfProfitRow" class="result-row hidden">
+          <span>רווח עסקי חייב (לפני התאמות)</span>
+          <strong id="selfProfit">-</strong>
+        </div>
+        <div class="result-row">
+          <span>הכנסה חייבת במס</span>
+          <strong id="taxableIncome">-</strong>
+        </div>
+        <div class="result-row">
+          <span>מס הכנסה משוער</span>
+          <strong id="incomeTax">-</strong>
+        </div>
+        <div class="result-row">
+          <span>ביטוח לאומי ומס בריאות</span>
+          <strong id="socialSecurityAndHealth">-</strong>
+        </div>
+        <div class="result-row">
+          <span>הפרשות לפנסיה וקרן השתלמות</span>
+          <strong id="pensionAmount">-</strong>
+        </div>
+        <div id="vatSummaryRow" class="result-row hidden">
+          <span>מע"מ נטו משוער לתשלום/החזר</span>
+          <strong id="netVat">-</strong>
+        </div>
+        <div class="result-row highlight-row">
+          <span>נטו משוער סופי</span>
+          <strong id="netIncome">-</strong>
+        </div>
+        <div class="result-row">
+          <span>שיעור מס אפקטיבי (מס הכנסה + ב"ל ובריאות)</span>
+          <strong id="effectiveRate">-</strong>
+        </div>
+      </div>
+
       <p class="disclaimer">הערה: הנתונים הם סימולציה והערכה תכנונית בלבד ואינם מהווים ייעוץ מקצועי או תחליף לתלוש/שומה רשמית.</p>
     </section>
   </main>
