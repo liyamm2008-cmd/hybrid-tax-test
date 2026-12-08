@@ -6,6 +6,7 @@ const modeSelfBtn = document.getElementById("modeSelfBtn");
 const employeeFields = document.getElementById("employee-fields");
 const selfFields = document.getElementById("self-fields");
 const selfProfitRow = document.getElementById("selfProfitRow");
+const vatSummaryRow = document.getElementById("vatSummaryRow");
 const activeModeLabel = document.getElementById("activeModeLabel");
 
 const knowsPointsYesBtn = document.getElementById("knowsPointsYes");
@@ -20,6 +21,8 @@ const children0to5Input = document.getElementById("children0to5");
 const children6to17Input = document.getElementById("children6to17");
 const children18Input = document.getElementById("children18");
 const serviceStatusSelect = document.getElementById("serviceStatus");
+const degreeStatusSelect = document.getElementById("degreeStatus");
+const eligibleTownSelect = document.getElementById("eligibleTown");
 const creditPointsInput = document.getElementById("creditPoints");
 
 let currentMode = "employee";
@@ -75,7 +78,8 @@ function syncCreditPointsFromPersonal() {
     children0to5: children0to5Input.value,
     children6to17: children6to17Input.value,
     children18: children18Input.value,
-    serviceStatus: serviceStatusSelect.value
+    serviceStatus: serviceStatusSelect.value,
+    degreeStatus: degreeStatusSelect.value
   });
   creditPointsInput.value = derivedPoints;
 }
@@ -83,23 +87,39 @@ function syncCreditPointsFromPersonal() {
 function runCalculation() {
   const grossSalary = document.getElementById("grossSalary").value;
   const pensionPercent = document.getElementById("pensionPercent").value;
+  const employeeHishtalmutPercent = document.getElementById(
+    "employeeHishtalmutPercent"
+  ).value;
+
   const selfIncome = document.getElementById("selfIncome").value;
   const selfExpenses = document.getElementById("selfExpenses").value;
+  const vatStatus = document.getElementById("vatStatus").value;
+  const vatRate = document.getElementById("vatRate").value;
   const selfPension = document.getElementById("selfPension").value;
+  const selfHishtalmut = document.getElementById("selfHishtalmut").value;
+
   const creditPoints = creditPointsInput.value;
   const extraAdjustments = document.getElementById("extraAdjustments").value;
-  const age = personalSection.classList.contains("hidden") ? 30 : ageInput.value;
+
+  const isPersonalOpen = !personalSection.classList.contains("hidden");
+  const age = isPersonalOpen ? ageInput.value : 30;
+  const eligibleTown = isPersonalOpen ? eligibleTownSelect.value : "no";
 
   const result = calculateIncomeByMode({
     mode: currentMode,
     grossSalary,
     pensionPercent,
+    employeeHishtalmutPercent,
     selfIncome,
     selfExpenses,
+    vatStatus,
+    vatRate,
     selfPension,
+    selfHishtalmut,
     creditPoints,
     extraAdjustments,
-    age
+    age,
+    eligibleTown
   });
 
   document.getElementById("calculatedCreditPoints").textContent = result.creditPointsUsed;
@@ -110,6 +130,10 @@ function runCalculation() {
     result.socialSecurityAndHealth
   );
   document.getElementById("pensionAmount").textContent = formatILS(result.pensionAmount);
+
+  vatSummaryRow.classList.toggle("hidden", !result.isLicensedVat);
+  document.getElementById("netVat").textContent = formatILS(result.netVat);
+
   document.getElementById("netIncome").textContent = formatILS(result.netIncome);
   document.getElementById("effectiveRate").textContent = `${result.effectiveRate.toFixed(1)}%`;
 }

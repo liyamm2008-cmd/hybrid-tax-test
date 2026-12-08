@@ -94,6 +94,23 @@
           </select>
         </label>
 
+        <label class="field">
+          <span class="field-label">תואר אקדמי / סיום לימודים (סיום לאחרונה / שנת המס שאחרי הסיום)</span>
+          <select id="degreeStatus">
+            <option value="none" selected>לא רלוונטי</option>
+            <option value="bachelor">תואר ראשון</option>
+            <option value="master">תואר שני / רפואה</option>
+          </select>
+        </label>
+
+        <label class="field">
+          <span class="field-label">יישוב מזכה להטבת מס</span>
+          <select id="eligibleTown">
+            <option value="no" selected>לא</option>
+            <option value="yes">כן</option>
+          </select>
+        </label>
+
         <button type="button" id="calcPointsBtn" class="action-btn">חשב נקודות זיכוי</button>
       </section>
 
@@ -119,6 +136,19 @@
               type="number"
               id="pensionPercent"
               value="6"
+              placeholder="הזן מספר או ברירת מחדל"
+              min="0"
+              max="100"
+              step="0.5"
+            />
+          </label>
+
+          <label class="field">
+            <span class="field-label">הפרשת עובד לקרן השתלמות (%)</span>
+            <input
+              type="number"
+              id="employeeHishtalmutPercent"
+              value="0"
               placeholder="הזן מספר או ברירת מחדל"
               min="0"
               max="100"
@@ -153,10 +183,43 @@
           </label>
 
           <label class="field">
-            <span class="field-label">הפרשה לפנסיה / קרן השתלמות כעצמאי (₪)</span>
+            <span class="field-label">מעמד מע"מ</span>
+            <select id="vatStatus">
+              <option value="exempt" selected>עוסק פטור</option>
+              <option value="licensed">עוסק מורשה</option>
+            </select>
+          </label>
+
+          <label class="field">
+            <span class="field-label">שיעור מע"מ (%)</span>
+            <input
+              type="number"
+              id="vatRate"
+              value="18"
+              placeholder="הזן מספר או ברירת מחדל"
+              min="0"
+              max="100"
+              step="0.5"
+            />
+          </label>
+
+          <label class="field">
+            <span class="field-label">הפרשה לפנסיה כעצמאי (₪)</span>
             <input
               type="number"
               id="selfPension"
+              value="0"
+              placeholder="הזן מספר או ברירת מחדל"
+              min="0"
+              step="50"
+            />
+          </label>
+
+          <label class="field">
+            <span class="field-label">הפרשה לקרן השתלמות כעצמאי (₪)</span>
+            <input
+              type="number"
+              id="selfHishtalmut"
               value="0"
               placeholder="הזן מספר או ברירת מחדל"
               min="0"
@@ -201,9 +264,11 @@
       <p>הכנסה חייבת במס: <strong id="taxableIncome">-</strong></p>
       <p>מס הכנסה משוער: <strong id="incomeTax">-</strong></p>
       <p>ביטוח לאומי ומס בריאות: <strong id="socialSecurityAndHealth">-</strong></p>
-      <p>הפרשות לפנסיה / חיסכון: <strong id="pensionAmount">-</strong></p>
+      <p>הפרשות לפנסיה וקרן השתלמות: <strong id="pensionAmount">-</strong></p>
+      <p id="vatSummaryRow" class="hidden">מע"מ נטו משוער לתשלום/החזר (עוסק מורשה): <strong id="netVat">-</strong></p>
       <p>נטו משוער סופי: <strong id="netIncome">-</strong></p>
       <p>שיעור מס אפקטיבי (מס הכנסה + ב"ל ובריאות): <strong id="effectiveRate">-</strong></p>
+      <p class="disclaimer">הערה: הנתונים הם סימולציה והערכה תכנונית בלבד ואינם מהווים ייעוץ מקצועי או תחליף לתלוש/שומה רשמית.</p>
     </section>
   </main>
 
@@ -211,13 +276,3 @@
   <script src="app.js"></script>
 </body>
 </html>
-
-
-
-
-```bash
-unrelated text:
-git add .
-git commit -m "Add initial content"
-git push
-```
