@@ -11,7 +11,15 @@
     <h1>מחשבון מס הכנסה לשכיר</h1>
 
     <form id="tax-form">
-      <section class="card">
+      <div class="card helper-card">
+        <span class="helper-question">האם אני יודע מה הנקודות זיכוי שלי?</span>
+        <div class="choice-group" role="group" aria-label="האם אני יודע מה הנקודות זיכוי שלי">
+          <button type="button" id="knowsPointsYes" class="choice-btn active">כן</button>
+          <button type="button" id="knowsPointsNo" class="choice-btn">לא</button>
+        </div>
+      </div>
+
+      <section id="personal-section" class="card hidden">
         <h2 class="section-title">נתונים אישיים</h2>
 
         <label class="field">
@@ -61,6 +69,19 @@
         </label>
 
         <label class="field">
+          <span class="field-label">נקודות זיכוי</span>
+          <input
+            type="number"
+            id="creditPoints"
+            value="2.25"
+            placeholder="הזן מספר או ברירת מחדל"
+            min="0"
+            step="0.25"
+            required
+          />
+        </label>
+
+        <label class="field">
           <span class="field-label">הפרשת עובד לפנסיה (%)</span>
           <input
             type="number"
@@ -84,13 +105,13 @@
           />
         </label>
 
-        <button type="submit">חשב מס הכנסה</button>
+        <button type="submit" class="submit-btn">חשב מס הכנסה</button>
       </section>
     </form>
 
     <section id="results" class="card">
       <h2 class="section-title">תוצאות חישוב</h2>
-      <p>נקודות זיכוי מחושבות: <strong id="calculatedCreditPoints">-</strong></p>
+      <p>נקודות זיכוי בשימוש: <strong id="calculatedCreditPoints">-</strong></p>
       <p>הכנסה חייבת במס: <strong id="taxableIncome">-</strong></p>
       <p>מס הכנסה משוער: <strong id="incomeTax">-</strong></p>
       <p>הפרשה לפנסיה (עובד): <strong id="pensionAmount">-</strong></p>
@@ -103,6 +124,7 @@
   <script src="app.js"></script>
 </body>
 </html>
+
 
 
 

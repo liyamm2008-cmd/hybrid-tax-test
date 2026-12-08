@@ -13,6 +13,26 @@ const TAX_CONFIG = {
   ]
 };
 
+function calculateCreditPointsFromPersonal({
+  gender,
+  childrenCount,
+  serviceStatus
+}) {
+  let points = gender === "female" ? 2.75 : 2.25;
+
+  const children = Math.max(0, Math.floor(Number(childrenCount) || 0));
+  // מודל פשטני התחלתי: 1 נקודת זיכוי לילד (בהמשך ניתן לפצל לפי גילאים)
+  points += children * 1.0;
+
+  if (serviceStatus === "soldier") {
+    points += 2.0;
+  } else if (serviceStatus === "national") {
+    points += 1.0;
+  }
+
+  return Number(points.toFixed(2));
+}
+
 function calculateBracketTax(taxableIncome) {
   let remaining = Math.max(0, taxableIncome);
   let previousLimit = 0;
@@ -44,7 +64,7 @@ function calculateEmployeeIncomeTax({
   // הפרשת עובד לפנסיה
   const pensionAmount = gross * (pensionPct / 100);
 
-  // הכנסה חייבת במס (ברוטו + התאמות/הטבות חייבות או ניכויים)
+  // הכנסה חייבת במס
   const taxableIncome = Math.max(0, gross + adjustments);
 
   // מס גולמי לפי מדרגות
@@ -72,6 +92,7 @@ function calculateEmployeeIncomeTax({
   const effectiveRate = gross > 0 ? (incomeTax / gross) * 100 : 0;
 
   return {
+    creditPointsUsed: points,
     taxableIncome,
     incomeTax,
     pensionAmount,

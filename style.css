@@ -1,66 +1,59 @@
-* {
-  box-sizing: border-box;
-  font-family: Arial, sans-serif;
+.hidden {
+  display: none;
 }
 
-body {
-  background: #f4f6f8;
-  color: #1f2937;
-  margin: 0;
-  padding: 24px;
-}
-
-.container {
-  max-width: 520px;
-  margin: 0 auto;
-}
-
-h1 {
-  font-size: 1.5rem;
-  margin-bottom: 16px;
-}
-
-.section-title {
-  font-size: 1.25rem;
-  margin: 0 0 18px 0;
-  color: #111827;
-}
-
-.card {
-  background: #ffffff;
-  padding: 22px;
-  border-radius: 10px;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
-  margin-bottom: 16px;
-}
-
-.field {
+.helper-card {
   display: flex;
-  flex-direction: column;
-  gap: 6px;
-  margin-bottom: 14px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 18px;
 }
 
-.field-label {
-  font-weight: 600;
+.helper-question {
   font-size: 0.95rem;
+  font-weight: 600;
+  color: #1f2937;
 }
 
-input {
+.choice-group {
+  display: flex;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.choice-btn {
+  width: auto;
+  margin-top: 0;
+  padding: 7px 14px;
+  background: #e5e7eb;
+  color: #1f2937;
+  font-size: 0.9rem;
+}
+
+.choice-btn:hover {
+  background: #d1d5db;
+}
+
+.choice-btn.active {
+  background: #2563eb;
+  color: #ffffff;
+}
+
+.choice-btn.active:hover {
+  background: #1d4ed8;
+}
+
+select {
   padding: 10px 12px;
   border: 1px solid #cbd5e1;
   border-radius: 6px;
   font-size: 1rem;
   color: #1f2937;
+  background: #ffffff;
 }
 
-input::placeholder {
-  color: #9ca3af;
-  font-weight: 300;
-  font-size: 0.92rem;
-}
-
-button {
+.submit-btn {
   width: 100%;
   padding: 12px;
   margin-top: 4px;
@@ -72,6 +65,6 @@ button {
   cursor: pointer;
 }
 
-button:hover {
+.submit-btn:hover {
   background: #1d4ed8;
 }
