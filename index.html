@@ -8,34 +8,66 @@
 </head>
 <body>
   <main class="container">
-    <h1>מחשבון מס הכנסה לשכיר (חודשי)</h1>
+    <h1>מחשבון מס הכנסה לשכיר</h1>
 
     <form id="tax-form" class="card">
-      <label>
-        שכר ברוטו חודשי (₪)
-        <input type="number" id="grossSalary" value="15000" min="0" step="100" required />
+      <h2 class="section-title">נתונים אישיים</h2>
+
+      <label class="field">
+        <span class="field-label">שכר ברוטו חודשי (₪)</span>
+        <input
+          type="number"
+          id="grossSalary"
+          value="15000"
+          placeholder="הזן מספר או ברירת מחדל"
+          min="0"
+          step="100"
+          required
+        />
       </label>
 
-      <label>
-        נקודות זיכוי
-        <input type="number" id="creditPoints" value="2.25" min="0" step="0.25" required />
+      <label class="field">
+        <span class="field-label">נקודות זיכוי</span>
+        <input
+          type="number"
+          id="creditPoints"
+          value="2.25"
+          placeholder="הזן מספר או ברירת מחדל"
+          min="0"
+          step="0.25"
+          required
+        />
       </label>
 
-      <label>
-        הפרשת עובד לפנסיה / גמל (%)
-        <input type="number" id="pensionPercent" value="6" min="0" max="100" step="0.5" />
+      <label class="field">
+        <span class="field-label">הפרשת עובד לפנסיה (%)</span>
+        <input
+          type="number"
+          id="pensionPercent"
+          value="6"
+          placeholder="הזן מספר או ברירת מחדל"
+          min="0"
+          max="100"
+          step="0.5"
+        />
       </label>
 
-      <label>
-        ניכויים / הטבות נוספות (₪ לחודש)
-        <input type="number" id="extraAdjustments" value="0" step="50" />
+      <label class="field">
+        <span class="field-label">ניכויים / הטבות נוספות (₪)</span>
+        <input
+          type="number"
+          id="extraAdjustments"
+          value="0"
+          placeholder="הזן מספר או ברירת מחדל"
+          step="50"
+        />
       </label>
 
       <button type="submit">חשב מס הכנסה</button>
     </form>
 
     <section id="results" class="card">
-      <h2>תוצאות חישוב</h2>
+      <h2 class="section-title">תוצאות חישוב</h2>
       <p>הכנסה חייבת במס: <strong id="taxableIncome">-</strong></p>
       <p>מס הכנסה משוער: <strong id="incomeTax">-</strong></p>
       <p>הפרשה לפנסיה (עובד): <strong id="pensionAmount">-</strong></p>
@@ -48,6 +80,7 @@
   <script src="app.js"></script>
 </body>
 </html>
+
 
 ```bash
 unrelated text:
