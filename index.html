@@ -130,7 +130,6 @@
               <option value="exempt" selected>עוסק פטור</option>
               <option value="licensed">עוסק מורשה</option>
               <option value="company">חברה בע"מ</option>
-              <option value="other">מלכ"ר / מוסד ציבורי / אחר</option>
             </select>
           </label>
 
@@ -138,6 +137,13 @@
             <span class="field-label">שיעור מע"מ (%)</span>
             <input type="number" id="vatRate" value="18" min="0" max="100" step="any" />
           </label>
+
+          <div id="company-dividend-fields" class="hidden">
+            <label class="field">
+              <span class="field-label">שיעור משיכת דיבידנד מהרווח שלאחר מס חברות (%)</span>
+              <input type="number" id="dividendDrawPercent" value="0" min="0" max="100" step="any" />
+            </label>
+          </div>
 
           <label class="field">
             <span class="field-label">הפרשה לפנסיה כעצמאי (₪)</span>
@@ -178,6 +184,14 @@
         <div id="selfProfitRow" class="result-row hidden">
           <span>רווח עסקי חייב (לפני התאמות)</span>
           <strong id="selfProfit">-</strong>
+        </div>
+        <div id="corporateTaxRow" class="result-row hidden">
+          <span>מס חברות משוער (23%)</span>
+          <strong id="corporateTax">-</strong>
+        </div>
+        <div id="dividendTaxRow" class="result-row hidden">
+          <span>מס דיבידנד משוער על משיכה</span>
+          <strong id="dividendTax">-</strong>
         </div>
         <div class="result-row">
           <span>הכנסה חייבת במס</span>

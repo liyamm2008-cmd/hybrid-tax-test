@@ -5,9 +5,13 @@ const modeSelfBtn = document.getElementById("modeSelfBtn");
 
 const employeeFields = document.getElementById("employee-fields");
 const selfFields = document.getElementById("self-fields");
+const vatStatusSelect = document.getElementById("vatStatus");
+const companyDividendFields = document.getElementById("company-dividend-fields");
 const hybridEmployeeSubheading = document.getElementById("hybridEmployeeSubheading");
 const hybridSelfSubheading = document.getElementById("hybridSelfSubheading");
 const selfProfitRow = document.getElementById("selfProfitRow");
+const corporateTaxRow = document.getElementById("corporateTaxRow");
+const dividendTaxRow = document.getElementById("dividendTaxRow");
 const vatSummaryRow = document.getElementById("vatSummaryRow");
 const activeModeLabel = document.getElementById("activeModeLabel");
 
@@ -56,6 +60,12 @@ function hidePointsNotice() {
   pointsUpdatedNotice.classList.add("hidden");
 }
 
+function syncCompanyDividendVisibility() {
+  const showSelf = currentMode === "self" || currentMode === "hybrid";
+  const isCompany = showSelf && vatStatusSelect.value === "company";
+  companyDividendFields.classList.toggle("hidden", !isCompany);
+}
+
 function setMode(mode) {
   currentMode = mode;
 
@@ -73,6 +83,7 @@ function setMode(mode) {
   hybridSelfSubheading.classList.toggle("hidden", !isHybrid);
   selfProfitRow.classList.toggle("hidden", !showSelf);
 
+  syncCompanyDividendVisibility();
   activeModeLabel.textContent = MODE_LABELS[mode];
 }
 
@@ -107,8 +118,9 @@ function runCalculation() {
 
   const selfIncome = document.getElementById("selfIncome").value;
   const selfExpenses = document.getElementById("selfExpenses").value;
-  const vatStatus = document.getElementById("vatStatus").value;
+  const vatStatus = vatStatusSelect.value;
   const vatRate = document.getElementById("vatRate").value;
+  const dividendDrawPercent = document.getElementById("dividendDrawPercent").value;
   const selfPension = document.getElementById("selfPension").value;
   const selfHishtalmut = document.getElementById("selfHishtalmut").value;
 
@@ -128,6 +140,7 @@ function runCalculation() {
     selfExpenses,
     vatStatus,
     vatRate,
+    dividendDrawPercent,
     selfPension,
     selfHishtalmut,
     creditPoints,
@@ -138,6 +151,12 @@ function runCalculation() {
 
   document.getElementById("calculatedCreditPoints").textContent = result.creditPointsUsed;
   document.getElementById("selfProfit").textContent = formatILS(result.selfProfit);
+
+  corporateTaxRow.classList.toggle("hidden", !result.isCompany);
+  dividendTaxRow.classList.toggle("hidden", !result.isCompany);
+  document.getElementById("corporateTax").textContent = formatILS(result.corporateTax);
+  document.getElementById("dividendTax").textContent = formatILS(result.dividendTax);
+
   document.getElementById("taxableIncome").textContent = formatILS(result.taxableIncome);
   document.getElementById("incomeTax").textContent = formatILS(result.incomeTax);
   document.getElementById("socialSecurityAndHealth").textContent = formatILS(
@@ -151,6 +170,8 @@ function runCalculation() {
   document.getElementById("netIncome").textContent = formatILS(result.netIncome);
   document.getElementById("effectiveRate").textContent = `${result.effectiveRate.toFixed(1)}%`;
 }
+
+vatStatusSelect.addEventListener("change", syncCompanyDividendVisibility);
 
 [
   ageInput,

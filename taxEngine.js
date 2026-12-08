@@ -4,6 +4,8 @@ const TAX_CONFIG = {
   maxPensionEligibleSalary: 9700,
   maxSelfHishtalmutMonthly: 1715,
   eligibleTownDiscountRate: 0.07,
+  corporateTaxRate: 0.23,
+  dividendTaxRate: 0.25,
   bracketsMonthly: [
     { limit: 7010, rate: 0.10 },
     { limit: 10060, rate: 0.14 },
@@ -131,6 +133,7 @@ function calculateIncomeByMode({
   selfExpenses,
   vatStatus,
   vatRate,
+  dividendDrawPercent,
   selfPension,
   selfHishtalmut,
   creditPoints,
@@ -140,6 +143,7 @@ function calculateIncomeByMode({
 }) {
   const includeEmployee = mode === "employee" || mode === "hybrid";
   const includeSelf = mode === "self" || mode === "hybrid";
+  const isCompany = includeSelf && vatStatus === "company";
 
   const gross = includeEmployee ? safeNonNegative(grossSalary, 0) : 0;
   const pensionPct = includeEmployee ? safeClampedPercent(pensionPercent, 0) : 0;
@@ -162,12 +166,23 @@ function calculateIncomeByMode({
   const rawAdjustments = Number(extraAdjustments);
   const adjustments = Number.isFinite(rawAdjustments) ? rawAdjustments : 0;
 
+  const corporateTax = isCompany
+    ? selfProfit * TAX_CONFIG.corporateTaxRate
+    : 0;
+
+  const distributableProfit = Math.max(0, selfProfit - corporateTax);
+  const dividendDrawPct = isCompany
+    ? safeClampedPercent(dividendDrawPercent, 0)
+    : 0;
+  const dividendDrawn = distributableProfit * (dividendDrawPct / 100);
+  const dividendTax = dividendDrawn * TAX_CONFIG.dividendTaxRate;
+
   const employeeBll = includeEmployee
     ? calculateTieredBllInRange(0, gross, age, TAX_CONFIG.bllFullEmployeeCombinedRate)
     : 0;
 
   const selfBllStartBase = includeEmployee ? gross : 0;
-  const selfBll = includeSelf
+  const selfBll = includeSelf && !isCompany
     ? calculateTieredBllInRange(
         selfBllStartBase,
         selfProfit,
@@ -179,19 +194,21 @@ function calculateIncomeByMode({
   const socialSecurityAndHealth = employeeBll + selfBll;
 
   const estimatedSelfNationalInsurance =
-    selfBll * TAX_CONFIG.bllSelfNationalInsuranceShare;
+    !isCompany ? selfBll * TAX_CONFIG.bllSelfNationalInsuranceShare : 0;
   const selfBllTaxDeduction =
     estimatedSelfNationalInsurance * TAX_CONFIG.selfNationalInsuranceDeductionRate;
 
-  const deductibleSelfHishtalmut = Math.min(
-    selfHishtalmutAmt,
-    TAX_CONFIG.maxSelfHishtalmutMonthly
-  );
+  const deductibleSelfHishtalmut = !isCompany
+    ? Math.min(selfHishtalmutAmt, TAX_CONFIG.maxSelfHishtalmutMonthly)
+    : 0;
 
-  const totalGrossOrProfit = gross + selfProfit;
+  const personalIncomeBase = isCompany
+    ? gross + dividendDrawn
+    : gross + selfProfit;
+
   const taxableIncome = Math.max(
     0,
-    totalGrossOrProfit + adjustments - selfBllTaxDeduction - deductibleSelfHishtalmut
+    personalIncomeBase + adjustments - selfBllTaxDeduction - deductibleSelfHishtalmut
   );
 
   const grossTax = calculateBracketTax(taxableIncome);
@@ -204,10 +221,9 @@ function calculateIncomeByMode({
   );
 
   const maxSelfEligibleContribution = TAX_CONFIG.maxPensionEligibleSalary * 0.16;
-  const eligibleSelfPension = Math.min(
-    selfPensionAmt,
-    maxSelfEligibleContribution
-  );
+  const eligibleSelfPension = !isCompany
+    ? Math.min(selfPensionAmt, maxSelfEligibleContribution)
+    : 0;
 
   const pensionTaxCredit =
     (eligibleEmployeePension + eligibleSelfPension) *
@@ -227,18 +243,29 @@ function calculateIncomeByMode({
     includeSelf && (vatStatus === "licensed" || vatStatus === "company");
   const netVat = collectsAndDeductsVat ? (bizIncome - bizExpenses) * vatPct : 0;
 
+  const totalGrossOrProfit = gross + selfProfit;
   const netIncome = Math.max(
     0,
-    totalGrossOrProfit + adjustments - incomeTax - socialSecurityAndHealth - pensionAmount
+    totalGrossOrProfit +
+      adjustments -
+      corporateTax -
+      dividendTax -
+      incomeTax -
+      socialSecurityAndHealth -
+      pensionAmount
   );
 
-  const totalDeductionsTax = incomeTax + socialSecurityAndHealth;
+  const totalDeductionsTax =
+    corporateTax + dividendTax + incomeTax + socialSecurityAndHealth;
   const effectiveRate =
     totalGrossOrProfit > 0 ? (totalDeductionsTax / totalGrossOrProfit) * 100 : 0;
 
   return {
     creditPointsUsed: points,
     selfProfit,
+    isCompany,
+    corporateTax,
+    dividendTax,
     taxableIncome,
     incomeTax,
     socialSecurityAndHealth,
