@@ -3,12 +3,18 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>מחשבון הכנסות ומיסים - שלב שכיר</title>
+  <title>מחשבון הכנסות ומיסים - שכיר, עצמאי והיברידי</title>
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
   <main class="container">
-    <h1>מחשבון מס הכנסה לשכיר</h1>
+    <h1>מחשבון הכנסות ומיסים</h1>
+
+    <div class="mode-bar" role="group" aria-label="בחירת מסלול">
+      <button type="button" id="modeEmployeeBtn" class="mode-btn is-selected">שכיר</button>
+      <button type="button" id="modeHybridBtn" class="mode-btn">שכיר + עצמאי</button>
+      <button type="button" id="modeSelfBtn" class="mode-btn">עצמאי</button>
+    </div>
 
     <form id="tax-form">
       <div class="card helper-card">
@@ -94,18 +100,70 @@
       <section class="card">
         <h2 class="section-title">נתונים סופיים</h2>
 
-        <label class="field">
-          <span class="field-label">שכר ברוטו חודשי (₪)</span>
-          <input
-            type="number"
-            id="grossSalary"
-            value="15000"
-            placeholder="הזן מספר או ברירת מחדל"
-            min="0"
-            step="100"
-            required
-          />
-        </label>
+        <div id="employee-fields">
+          <label class="field">
+            <span class="field-label">שכר ברוטו חודשי כשכיר (₪)</span>
+            <input
+              type="number"
+              id="grossSalary"
+              value="15000"
+              placeholder="הזן מספר או ברירת מחדל"
+              min="0"
+              step="100"
+            />
+          </label>
+
+          <label class="field">
+            <span class="field-label">הפרשת עובד לפנסיה (%)</span>
+            <input
+              type="number"
+              id="pensionPercent"
+              value="6"
+              placeholder="הזן מספר או ברירת מחדל"
+              min="0"
+              max="100"
+              step="0.5"
+            />
+          </label>
+        </div>
+
+        <div id="self-fields" class="hidden">
+          <label class="field">
+            <span class="field-label">הכנסות עסקיות חודשיות כעצמאי (₪)</span>
+            <input
+              type="number"
+              id="selfIncome"
+              value="12000"
+              placeholder="הזן מספר או ברירת מחדל"
+              min="0"
+              step="100"
+            />
+          </label>
+
+          <label class="field">
+            <span class="field-label">הוצאות מוכרות חודשיות (₪)</span>
+            <input
+              type="number"
+              id="selfExpenses"
+              value="2000"
+              placeholder="הזן מספר או ברירת מחדל"
+              min="0"
+              step="100"
+            />
+          </label>
+
+          <label class="field">
+            <span class="field-label">הפרשה לפנסיה / קרן השתלמות כעצמאי (₪)</span>
+            <input
+              type="number"
+              id="selfPension"
+              value="0"
+              placeholder="הזן מספר או ברירת מחדל"
+              min="0"
+              step="50"
+            />
+          </label>
+        </div>
 
         <label class="field">
           <span class="field-label">נקודות זיכוי</span>
@@ -121,19 +179,6 @@
         </label>
 
         <label class="field">
-          <span class="field-label">הפרשת עובד לפנסיה (%)</span>
-          <input
-            type="number"
-            id="pensionPercent"
-            value="6"
-            placeholder="הזן מספר או ברירת מחדל"
-            min="0"
-            max="100"
-            step="0.5"
-          />
-        </label>
-
-        <label class="field">
           <span class="field-label">ניכויים / הטבות נוספות (₪)</span>
           <input
             type="number"
@@ -144,17 +189,19 @@
           />
         </label>
 
-        <button type="submit" id="calcTaxBtn" class="action-btn">חשב מס הכנסה</button>
+        <button type="submit" id="calcTaxBtn" class="action-btn">חשב מס</button>
       </section>
     </form>
 
     <section id="results" class="card">
       <h2 class="section-title">תוצאות חישוב</h2>
+      <p>מסלול פעיל: <strong id="activeModeLabel">שכיר</strong></p>
       <p>נקודות זיכוי בשימוש: <strong id="calculatedCreditPoints">-</strong></p>
+      <p id="selfProfitRow" class="hidden">רווח עסקי חייב (לפני התאמות): <strong id="selfProfit">-</strong></p>
       <p>הכנסה חייבת במס: <strong id="taxableIncome">-</strong></p>
       <p>מס הכנסה משוער: <strong id="incomeTax">-</strong></p>
       <p>ביטוח לאומי ומס בריאות: <strong id="socialSecurityAndHealth">-</strong></p>
-      <p>הפרשה לפנסיה (עובד): <strong id="pensionAmount">-</strong></p>
+      <p>הפרשות לפנסיה / חיסכון: <strong id="pensionAmount">-</strong></p>
       <p>נטו משוער סופי: <strong id="netIncome">-</strong></p>
       <p>שיעור מס אפקטיבי (מס הכנסה + ב"ל ובריאות): <strong id="effectiveRate">-</strong></p>
     </section>
@@ -164,6 +211,7 @@
   <script src="app.js"></script>
 </body>
 </html>
+
 
 
 

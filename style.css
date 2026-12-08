@@ -174,3 +174,42 @@ input::placeholder {
 .choice-btn.is-pressed {
   transform: scale(0.95);
 }
+.mode-bar {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.mode-btn {
+  padding: 12px 10px;
+  background: #2563eb;
+  color: #ffffff;
+  border: 1px solid #2563eb;
+  border-radius: 10px;
+  font-size: 0.96rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.08s ease, background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.mode-btn:hover {
+  background: #1d4ed8;
+  border-color: #1d4ed8;
+}
+
+.mode-btn.is-selected {
+  background: #9ca3af;
+  border-color: #6b7280;
+  color: #111827;
+}
+
+.mode-btn.is-selected:hover {
+  background: #9ca3af;
+  border-color: #6b7280;
+}
+
+.mode-btn:active,
+.mode-btn.is-pressed {
+  transform: scale(0.96);
+}
