@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>מחשבון הכנסות ומיסים - שכיר, עצמאי והיברידי</title>
+  <title>מחשבון הכנסות ומיסים</title>
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
@@ -30,15 +30,7 @@
 
         <label class="field">
           <span class="field-label">גיל (בשנים)</span>
-          <input
-            type="number"
-            id="age"
-            value="30"
-            placeholder="הזן מספר או ברירת מחדל"
-            min="14"
-            max="120"
-            step="1"
-          />
+          <input type="number" id="age" value="30" min="14" max="120" step="1" />
         </label>
 
         <label class="field">
@@ -51,38 +43,17 @@
 
         <label class="field">
           <span class="field-label">ילדים בגילאי 0–5</span>
-          <input
-            type="number"
-            id="children0to5"
-            value="0"
-            placeholder="הזן מספר או ברירת מחדל"
-            min="0"
-            step="1"
-          />
+          <input type="number" id="children0to5" value="0" min="0" step="1" />
         </label>
 
         <label class="field">
           <span class="field-label">ילדים בגילאי 6–17</span>
-          <input
-            type="number"
-            id="children6to17"
-            value="0"
-            placeholder="הזן מספר או ברירת מחדל"
-            min="0"
-            step="1"
-          />
+          <input type="number" id="children6to17" value="0" min="0" step="1" />
         </label>
 
         <label class="field">
           <span class="field-label">ילדים בגיל 18</span>
-          <input
-            type="number"
-            id="children18"
-            value="0"
-            placeholder="הזן מספר או ברירת מחדל"
-            min="0"
-            step="1"
-          />
+          <input type="number" id="children18" value="0" min="0" step="1" />
         </label>
 
         <label class="field">
@@ -95,10 +66,10 @@
         </label>
 
         <label class="field">
-          <span class="field-label">תואר אקדמי / סיום לימודים (סיום לאחרונה / שנת המס שאחרי הסיום)</span>
+          <span class="field-label">סיום לימודים אקדמיים / מקצועיים (לאחרונה / שנת המס שאחרי הסיום)</span>
           <select id="degreeStatus">
             <option value="none" selected>לא רלוונטי</option>
-            <option value="bachelor">תואר ראשון</option>
+            <option value="bachelor">תואר ראשון / מקצועי</option>
             <option value="master">תואר שני / רפואה</option>
           </select>
         </label>
@@ -118,68 +89,35 @@
         <h2 class="section-title">נתונים סופיים</h2>
 
         <div id="employee-fields">
+          <h3 id="hybridEmployeeSubheading" class="sub-section-title hidden">נתוני שכיר</h3>
+
           <label class="field">
             <span class="field-label">שכר ברוטו חודשי כשכיר (₪)</span>
-            <input
-              type="number"
-              id="grossSalary"
-              value="15000"
-              placeholder="הזן מספר או ברירת מחדל"
-              min="0"
-              step="100"
-            />
+            <input type="number" id="grossSalary" value="15000" min="0" step="100" />
           </label>
 
           <label class="field">
             <span class="field-label">הפרשת עובד לפנסיה (%)</span>
-            <input
-              type="number"
-              id="pensionPercent"
-              value="6"
-              placeholder="הזן מספר או ברירת מחדל"
-              min="0"
-              max="100"
-              step="0.5"
-            />
+            <input type="number" id="pensionPercent" value="6" min="0" max="100" step="0.5" />
           </label>
 
           <label class="field">
             <span class="field-label">הפרשת עובד לקרן השתלמות (%)</span>
-            <input
-              type="number"
-              id="employeeHishtalmutPercent"
-              value="0"
-              placeholder="הזן מספר או ברירת מחדל"
-              min="0"
-              max="100"
-              step="0.5"
-            />
+            <input type="number" id="employeeHishtalmutPercent" value="0" min="0" max="100" step="0.5" />
           </label>
         </div>
 
         <div id="self-fields" class="hidden">
+          <h3 id="hybridSelfSubheading" class="sub-section-title hidden">נתוני עצמאי</h3>
+
           <label class="field">
             <span class="field-label">הכנסות עסקיות חודשיות כעצמאי (₪)</span>
-            <input
-              type="number"
-              id="selfIncome"
-              value="12000"
-              placeholder="הזן מספר או ברירת מחדל"
-              min="0"
-              step="100"
-            />
+            <input type="number" id="selfIncome" value="12000" min="0" step="100" />
           </label>
 
           <label class="field">
             <span class="field-label">הוצאות מוכרות חודשיות (₪)</span>
-            <input
-              type="number"
-              id="selfExpenses"
-              value="2000"
-              placeholder="הזן מספר או ברירת מחדל"
-              min="0"
-              step="100"
-            />
+            <input type="number" id="selfExpenses" value="2000" min="0" step="100" />
           </label>
 
           <label class="field">
@@ -187,69 +125,35 @@
             <select id="vatStatus">
               <option value="exempt" selected>עוסק פטור</option>
               <option value="licensed">עוסק מורשה</option>
+              <option value="company">חברה בע"מ</option>
+              <option value="other">מלכ"ר / מוסד ציבורי / אחר</option>
             </select>
           </label>
 
           <label class="field">
             <span class="field-label">שיעור מע"מ (%)</span>
-            <input
-              type="number"
-              id="vatRate"
-              value="18"
-              placeholder="הזן מספר או ברירת מחדל"
-              min="0"
-              max="100"
-              step="0.5"
-            />
+            <input type="number" id="vatRate" value="18" min="0" max="100" step="0.5" />
           </label>
 
           <label class="field">
             <span class="field-label">הפרשה לפנסיה כעצמאי (₪)</span>
-            <input
-              type="number"
-              id="selfPension"
-              value="0"
-              placeholder="הזן מספר או ברירת מחדל"
-              min="0"
-              step="50"
-            />
+            <input type="number" id="selfPension" value="0" min="0" step="50" />
           </label>
 
           <label class="field">
             <span class="field-label">הפרשה לקרן השתלמות כעצמאי (₪)</span>
-            <input
-              type="number"
-              id="selfHishtalmut"
-              value="0"
-              placeholder="הזן מספר או ברירת מחדל"
-              min="0"
-              step="50"
-            />
+            <input type="number" id="selfHishtalmut" value="0" min="0" step="50" />
           </label>
         </div>
 
         <label class="field">
           <span class="field-label">נקודות זיכוי</span>
-          <input
-            type="number"
-            id="creditPoints"
-            value="2.25"
-            placeholder="הזן מספר או ברירת מחדל"
-            min="0"
-            step="0.25"
-            required
-          />
+          <input type="number" id="creditPoints" value="2.25" min="0" step="0.25" required />
         </label>
 
         <label class="field">
           <span class="field-label">ניכויים / הטבות נוספות (₪)</span>
-          <input
-            type="number"
-            id="extraAdjustments"
-            value="0"
-            placeholder="הזן מספר או ברירת מחדל"
-            step="50"
-          />
+          <input type="number" id="extraAdjustments" value="0" step="50" />
         </label>
 
         <button type="submit" id="calcTaxBtn" class="action-btn">חשב מס</button>
@@ -265,7 +169,7 @@
       <p>מס הכנסה משוער: <strong id="incomeTax">-</strong></p>
       <p>ביטוח לאומי ומס בריאות: <strong id="socialSecurityAndHealth">-</strong></p>
       <p>הפרשות לפנסיה וקרן השתלמות: <strong id="pensionAmount">-</strong></p>
-      <p id="vatSummaryRow" class="hidden">מע"מ נטו משוער לתשלום/החזר (עוסק מורשה): <strong id="netVat">-</strong></p>
+      <p id="vatSummaryRow" class="hidden">מע"מ נטו משוער לתשלום/החזר: <strong id="netVat">-</strong></p>
       <p>נטו משוער סופי: <strong id="netIncome">-</strong></p>
       <p>שיעור מס אפקטיבי (מס הכנסה + ב"ל ובריאות): <strong id="effectiveRate">-</strong></p>
       <p class="disclaimer">הערה: הנתונים הם סימולציה והערכה תכנונית בלבד ואינם מהווים ייעוץ מקצועי או תחליף לתלוש/שומה רשמית.</p>

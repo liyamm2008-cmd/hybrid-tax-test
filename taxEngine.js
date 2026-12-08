@@ -1,9 +1,9 @@
 const TAX_CONFIG = {
-  creditPointValueMonthly: 242, // שווי נקודת זיכוי חודשית (₪)
-  pensionCreditRate: 0.35,      // 35% זיכוי מס על הפקדות פנסיה מזכות
-  maxPensionEligibleSalary: 9700, // תקרת שכר חודשית לזיכוי פנסיה (₪)
-  maxSelfHishtalmutMonthly: 1715, // תקרת ניכוי חודשית משוערת לקרן השתלמות עצמאי (₪)
-  eligibleTownDiscountRate: 0.07, // הנחת מס פשטנית ליישוב מזכה
+  creditPointValueMonthly: 242,
+  pensionCreditRate: 0.35,
+  maxPensionEligibleSalary: 9700,
+  maxSelfHishtalmutMonthly: 1715,
+  eligibleTownDiscountRate: 0.07,
   bracketsMonthly: [
     { limit: 7010, rate: 0.10 },
     { limit: 10060, rate: 0.14 },
@@ -210,8 +210,9 @@ function calculateIncomeByMode({
     employeePension + employeeHishtalmut + selfPensionAmt + selfHishtalmutAmt;
 
   const vatPct = Math.max(0, Number(vatRate) || 0) / 100;
-  const isLicensedVat = includeSelf && vatStatus === "licensed";
-  const netVat = isLicensedVat ? (bizIncome - bizExpenses) * vatPct : 0;
+  const collectsAndDeductsVat =
+    includeSelf && (vatStatus === "licensed" || vatStatus === "company");
+  const netVat = collectsAndDeductsVat ? (bizIncome - bizExpenses) * vatPct : 0;
 
   const netIncome = Math.max(
     0,
@@ -229,7 +230,7 @@ function calculateIncomeByMode({
     incomeTax,
     socialSecurityAndHealth,
     pensionAmount,
-    isLicensedVat,
+    isLicensedVat: collectsAndDeductsVat,
     netVat,
     netIncome,
     effectiveRate

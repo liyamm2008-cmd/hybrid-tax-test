@@ -5,6 +5,8 @@ const modeSelfBtn = document.getElementById("modeSelfBtn");
 
 const employeeFields = document.getElementById("employee-fields");
 const selfFields = document.getElementById("self-fields");
+const hybridEmployeeSubheading = document.getElementById("hybridEmployeeSubheading");
+const hybridSelfSubheading = document.getElementById("hybridSelfSubheading");
 const selfProfitRow = document.getElementById("selfProfitRow");
 const vatSummaryRow = document.getElementById("vatSummaryRow");
 const activeModeLabel = document.getElementById("activeModeLabel");
@@ -58,9 +60,12 @@ function setMode(mode) {
 
   const showEmployee = mode === "employee" || mode === "hybrid";
   const showSelf = mode === "self" || mode === "hybrid";
+  const isHybrid = mode === "hybrid";
 
   employeeFields.classList.toggle("hidden", !showEmployee);
   selfFields.classList.toggle("hidden", !showSelf);
+  hybridEmployeeSubheading.classList.toggle("hidden", !isHybrid);
+  hybridSelfSubheading.classList.toggle("hidden", !isHybrid);
   selfProfitRow.classList.toggle("hidden", !showSelf);
 
   activeModeLabel.textContent = MODE_LABELS[mode];
