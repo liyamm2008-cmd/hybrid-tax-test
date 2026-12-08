@@ -23,6 +23,19 @@
         <h2 class="section-title">נתונים אישיים</h2>
 
         <label class="field">
+          <span class="field-label">גיל (בשנים)</span>
+          <input
+            type="number"
+            id="age"
+            value="30"
+            placeholder="הזן מספר או ברירת מחדל"
+            min="14"
+            max="120"
+            step="1"
+          />
+        </label>
+
+        <label class="field">
           <span class="field-label">מגדר</span>
           <select id="gender">
             <option value="male" selected>גבר</option>
@@ -31,10 +44,10 @@
         </label>
 
         <label class="field">
-          <span class="field-label">מספר ילדים</span>
+          <span class="field-label">ילדים בגילאי 0–5</span>
           <input
             type="number"
-            id="childrenCount"
+            id="children0to5"
             value="0"
             placeholder="הזן מספר או ברירת מחדל"
             min="0"
@@ -43,7 +56,31 @@
         </label>
 
         <label class="field">
-          <span class="field-label">חייל/ת משוחרר/ת או שירות לאומי</span>
+          <span class="field-label">ילדים בגילאי 6–17</span>
+          <input
+            type="number"
+            id="children6to17"
+            value="0"
+            placeholder="הזן מספר או ברירת מחדל"
+            min="0"
+            step="1"
+          />
+        </label>
+
+        <label class="field">
+          <span class="field-label">ילדים בגיל 18</span>
+          <input
+            type="number"
+            id="children18"
+            value="0"
+            placeholder="הזן מספר או ברירת מחדל"
+            min="0"
+            step="1"
+          />
+        </label>
+
+        <label class="field">
+          <span class="field-label">חייל/ת משוחרר/ת או שירות לאומי (עד 36 חודשים)</span>
           <select id="serviceStatus">
             <option value="none" selected>לא רלוונטי</option>
             <option value="soldier">חייל/ת משוחרר/ת</option>
@@ -116,9 +153,10 @@
       <p>נקודות זיכוי בשימוש: <strong id="calculatedCreditPoints">-</strong></p>
       <p>הכנסה חייבת במס: <strong id="taxableIncome">-</strong></p>
       <p>מס הכנסה משוער: <strong id="incomeTax">-</strong></p>
+      <p>ביטוח לאומי ומס בריאות: <strong id="socialSecurityAndHealth">-</strong></p>
       <p>הפרשה לפנסיה (עובד): <strong id="pensionAmount">-</strong></p>
-      <p>נטו משוער (לפני ביטוח לאומי ובריאות): <strong id="netIncome">-</strong></p>
-      <p>שיעור מס אפקטיבי: <strong id="effectiveRate">-</strong></p>
+      <p>נטו משוער סופי: <strong id="netIncome">-</strong></p>
+      <p>שיעור מס אפקטיבי (מס הכנסה + ב"ל ובריאות): <strong id="effectiveRate">-</strong></p>
     </section>
   </main>
 
@@ -126,8 +164,6 @@
   <script src="app.js"></script>
 </body>
 </html>
-
-
 
 
 

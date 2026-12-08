@@ -5,8 +5,11 @@ const personalSection = document.getElementById("personal-section");
 const calcPointsBtn = document.getElementById("calcPointsBtn");
 const calcTaxBtn = document.getElementById("calcTaxBtn");
 
+const ageInput = document.getElementById("age");
 const genderSelect = document.getElementById("gender");
-const childrenCountInput = document.getElementById("childrenCount");
+const children0to5Input = document.getElementById("children0to5");
+const children6to17Input = document.getElementById("children6to17");
+const children18Input = document.getElementById("children18");
 const serviceStatusSelect = document.getElementById("serviceStatus");
 const creditPointsInput = document.getElementById("creditPoints");
 
@@ -35,7 +38,9 @@ function setPersonalSectionOpen(isOpen) {
 function syncCreditPointsFromPersonal() {
   const derivedPoints = calculateCreditPointsFromPersonal({
     gender: genderSelect.value,
-    childrenCount: childrenCountInput.value,
+    children0to5: children0to5Input.value,
+    children6to17: children6to17Input.value,
+    children18: children18Input.value,
     serviceStatus: serviceStatusSelect.value
   });
   creditPointsInput.value = derivedPoints;
@@ -46,23 +51,27 @@ function runCalculation() {
   const creditPoints = creditPointsInput.value;
   const pensionPercent = document.getElementById("pensionPercent").value;
   const extraAdjustments = document.getElementById("extraAdjustments").value;
+  const age = personalSection.classList.contains("hidden") ? 30 : ageInput.value;
 
   const result = calculateEmployeeIncomeTax({
     grossSalary,
     creditPoints,
     pensionPercent,
-    extraAdjustments
+    extraAdjustments,
+    age
   });
 
   document.getElementById("calculatedCreditPoints").textContent = result.creditPointsUsed;
   document.getElementById("taxableIncome").textContent = formatILS(result.taxableIncome);
   document.getElementById("incomeTax").textContent = formatILS(result.incomeTax);
+  document.getElementById("socialSecurityAndHealth").textContent = formatILS(
+    result.socialSecurityAndHealth
+  );
   document.getElementById("pensionAmount").textContent = formatILS(result.pensionAmount);
   document.getElementById("netIncome").textContent = formatILS(result.netIncome);
   document.getElementById("effectiveRate").textContent = `${result.effectiveRate.toFixed(1)}%`;
 }
 
-// מניעת שליחה/חישוב על ידי Enter בתוך שדות הקלט
 form.addEventListener("keydown", (event) => {
   if (event.key === "Enter" && event.target.tagName !== "BUTTON") {
     event.preventDefault();
@@ -90,6 +99,4 @@ form.addEventListener("submit", (event) => {
   runCalculation();
 });
 
-// חישוב ראשוני בטעינת הדף בלבד
 runCalculation();
-
