@@ -10,64 +10,87 @@
   <main class="container">
     <h1>מחשבון מס הכנסה לשכיר</h1>
 
-    <form id="tax-form" class="card">
-      <h2 class="section-title">נתונים אישיים</h2>
+    <form id="tax-form">
+      <section class="card">
+        <h2 class="section-title">נתונים אישיים</h2>
 
-      <label class="field">
-        <span class="field-label">שכר ברוטו חודשי (₪)</span>
-        <input
-          type="number"
-          id="grossSalary"
-          value="15000"
-          placeholder="הזן מספר או ברירת מחדל"
-          min="0"
-          step="100"
-          required
-        />
-      </label>
+        <label class="field">
+          <span class="field-label">מגדר</span>
+          <select id="gender">
+            <option value="male" selected>גבר</option>
+            <option value="female">אישה</option>
+          </select>
+        </label>
 
-      <label class="field">
-        <span class="field-label">נקודות זיכוי</span>
-        <input
-          type="number"
-          id="creditPoints"
-          value="2.25"
-          placeholder="הזן מספר או ברירת מחדל"
-          min="0"
-          step="0.25"
-          required
-        />
-      </label>
+        <label class="field">
+          <span class="field-label">מספר ילדים</span>
+          <input
+            type="number"
+            id="childrenCount"
+            value="0"
+            placeholder="הזן מספר או ברירת מחדל"
+            min="0"
+            step="1"
+          />
+        </label>
 
-      <label class="field">
-        <span class="field-label">הפרשת עובד לפנסיה (%)</span>
-        <input
-          type="number"
-          id="pensionPercent"
-          value="6"
-          placeholder="הזן מספר או ברירת מחדל"
-          min="0"
-          max="100"
-          step="0.5"
-        />
-      </label>
+        <label class="field">
+          <span class="field-label">חייל/ת משוחרר/ת או שירות לאומי</span>
+          <select id="serviceStatus">
+            <option value="none" selected>לא רלוונטי</option>
+            <option value="soldier">חייל/ת משוחרר/ת</option>
+            <option value="national">שירות לאומי / אזרחי</option>
+          </select>
+        </label>
+      </section>
 
-      <label class="field">
-        <span class="field-label">ניכויים / הטבות נוספות (₪)</span>
-        <input
-          type="number"
-          id="extraAdjustments"
-          value="0"
-          placeholder="הזן מספר או ברירת מחדל"
-          step="50"
-        />
-      </label>
+      <section class="card">
+        <h2 class="section-title">נתונים סופיים</h2>
 
-      <button type="submit">חשב מס הכנסה</button>
+        <label class="field">
+          <span class="field-label">שכר ברוטו חודשי (₪)</span>
+          <input
+            type="number"
+            id="grossSalary"
+            value="15000"
+            placeholder="הזן מספר או ברירת מחדל"
+            min="0"
+            step="100"
+            required
+          />
+        </label>
+
+        <label class="field">
+          <span class="field-label">הפרשת עובד לפנסיה (%)</span>
+          <input
+            type="number"
+            id="pensionPercent"
+            value="6"
+            placeholder="הזן מספר או ברירת מחדל"
+            min="0"
+            max="100"
+            step="0.5"
+          />
+        </label>
+
+        <label class="field">
+          <span class="field-label">ניכויים / הטבות נוספות (₪)</span>
+          <input
+            type="number"
+            id="extraAdjustments"
+            value="0"
+            placeholder="הזן מספר או ברירת מחדל"
+            step="50"
+          />
+        </label>
+
+        <button type="submit">חשב מס הכנסה</button>
+      </section>
     </form>
 
     <section id="results" class="card">
       <h2 class="section-title">תוצאות חישוב</h2>
+      <p>נקודות זיכוי מחושבות: <strong id="calculatedCreditPoints">-</strong></p>
       <p>הכנסה חייבת במס: <strong id="taxableIncome">-</strong></p>
       <p>מס הכנסה משוער: <strong id="incomeTax">-</strong></p>
       <p>הפרשה לפנסיה (עובד): <strong id="pensionAmount">-</strong></p>
@@ -80,6 +103,7 @@
   <script src="app.js"></script>
 </body>
 </html>
+
 
 
 ```bash
